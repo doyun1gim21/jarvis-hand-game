@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>생태계 교란종 저격 게임</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <div class="game-shell">
+    <header class="top-bar">
+      <h1>Eco-Sniper HUD</h1>
+      <div class="stats">
+        <div class="high-score-box">
+          <span class="stat-label">최고 점수</span>
+          <strong id="highScore">0</strong>
+        </div>
+        <div>
+          <span class="stat-label">현재 점수</span>
+          <strong id="score">0</strong>
+        </div>
+        <div>
+          <span class="stat-label">남은 시간</span>
+          <strong id="time">45</strong>
+        </div>
+        <div>
+          <span class="stat-label">놓친 교란종</span>
+          <strong id="left">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <div class="notice">
+      <span id="message">모드와 난이도를 선택한 뒤 시작 버튼을 누르세요!</span>
+    </div>
+
+    <div class="game-layout">
+      <main class="arena" id="arena">
+        
+        <div class="combo-display" id="comboDisplay">0 COMBO</div>
+
+        <div class="menu-overlay" id="menuOverlay">
+          <h2>SYSTEM INITIALIZED</h2>
+          <p>원하는 조준 방식, 게임 모드, 난이도를 세팅하십시오.</p>
+          
+          <div class="report-panel id-hidden" id="reportPanel">
+            <div class="report-header">📋 MISSION ENGAGEMENT REPORT</div>
+            <div class="report-grid">
+              <div class="report-box component-invasive">
+                <div class="report-title">교란종 타격 수단 (Invasive)</div>
+                <div id="invasiveReportList" class="report-list"></div>
+              </div>
+              <div class="report-box component-native">
+                <div class="report-title">토착종 오인 사격 (Native)</div>
+                <div id="nativeReportList" class="report-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-section-title">01. CONTROL TARGET</div>
+          <div class="mode-options">
+            <div class="mode-card active" data-type="control">
+              <input type="radio" name="controlMode" value="mouse" checked>
+              <div class="card-icon">🖱️</div>
+              <div class="card-title">MOUSE CONTROLS</div>
+              <div class="card-desc">기존 마우스 조준 및 클릭 피드백 시스템</div>
+            </div>
+            <div class="mode-card" data-type="control">
+              <input type="radio" name="controlMode" value="ai">
+              <div class="card-icon">👉</div>
+              <div class="card-title">JARVIS AI MOTION</div>
+              <div class="card-desc">손총 조준 및 주먹/보자기 스킬 제어</div>
+            </div>
+          </div>
+
+          <div class="menu-section-title">02. SYSTEM MODE</div>
+          <div class="mode-options">
+            <div class="mode-card active" data-type="game">
+              <input type="radio" name="gameMode" value="normal" checked>
+              <div class="card-icon">⏱️</div>
+              <div class="card-title">NORMAL OPERATION</div>
+              <div class="card-desc">45초 제한 시간 동안 타이트한 타격전</div>
+            </div>
+            <div class="mode-card" data-type="game">
+              <input type="radio" name="gameMode" value="infinite">
+              <div class="card-icon">♾️</div>
+              <div class="card-title">INFINITE OVERDRIVE</div>
+              <div class="card-desc">시간 제한 없음! 버텨낼 때까지 무한 사격</div>
+            </div>
+          </div>
+
+          <div class="menu-section-title">03. DIFFICULTY FACTOR</div>
+          <div class="difficulty-options">
+            <label class="diff-btn">
+              <input type="radio" name="difficulty" value="easy">
+              <span>쉬움 (EASY)</span>
+            </label>
+            <label class="diff-btn active">
+              <input type="radio" name="difficulty" value="normal" checked>
+              <span>보통 (NORMAL)</span>
+            </label>
+            <label class="diff-btn">
+              <input type="radio" name="difficulty" value="hard">
+              <span>어려움 (HARD)</span>
+            </label>
+          </div>
+
+          <div class="controls" style="margin-top: 30px;">
+            <button id="startBtn">ENGAGE (시작)</button>
+          </div>
+        </div>
+
+        <div class="crosshair" id="crosshair"></div>
+      </main>
+
+      <aside class="webcam-panel" id="webcamPanel">
+        <h3>AI Tracking Target</h3>
+        <div class="video-wrapper">
+          <video id="webcam" autoplay playsinline></video>
+          <canvas id="output-canvas" width="320" height="240"></canvas>
+        </div>
+        <div id="ai-status">AI 모드가 활성화되면 작동합니다</div>
+        
+        <div class="skill-guide-panel">
+          <div class="skill-row">
+            <span class="skill-badge badge-fist">✊ 주먹</span>
+            <span class="skill-info">스마트 붐 (화면 내 모든 교란종 즉시 몰살)</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-badge badge-palm">🖐️ 보자기</span>
+            <span class="skill-info">타임 락 (5초간 모든 크리처 이동 정지)</span>
+          </div>
+        </div>
+
+        <div class="controls" style="margin-top: auto;">
+          <button id="resetBtn">ABORT (중단)</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
